@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Waste Classification LVQ+PSO</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- Custom Styles -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Header -->
+        <header>
+            <h1>EcoClassify</h1>
+            <p>Pemisahan sampah cerdas dengan LVQ & PSO</p>
+        </header>
+
+        <!-- Main Content Grid -->
+        <main class="grid-layout">
+            
+            <!-- Upload & Image Section -->
+            <section class="card upload-section">
+                <h2>Unggah Gambar</h2>
+                <div class="upload-area" id="drop-zone">
+                    <input type="file" id="file-input" accept="image/*" hidden>
+                    <label for="file-input" class="upload-btn">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="17 8 12 3 7 8"></polyline><line x1="12" y1="3" x2="12" y2="15"></line></svg>
+                        <span>Pilih atau seret gambar ke sini</span>
+                    </label>
+                </div>
+
+                <div class="image-preview-container" id="preview-container" style="display: none;">
+                    <canvas id="image-canvas" width="32" height="32" style="display: none;"></canvas>
+                    <img id="preview-img" alt="Uploaded Waste Image">
+                </div>
+            </section>
+
+            <!-- Classification Results Section -->
+            <section class="card results-section">
+                <h2>Hasil Klasifikasi</h2>
+                <div class="result-placeholder" id="result-placeholder">
+                    Unggah gambar untuk melihat hasil prediksi.
+                </div>
+                
+                <div class="result-display" id="result-display" style="display: none;">
+                    <div class="category-icon" id="category-icon">♻️</div>
+                    <h3 id="predicted-label">Recyclable</h3>
+                    <div class="confidence-bar">
+                        <div class="confidence-fill" id="confidence-fill"></div>
+                    </div>
+                    <p id="confidence-text">Distance: 0.124</p>
+                </div>
+            </section>
+
+            <!-- Visualization / Dashboard -->
+            <section class="card stats-section">
+                <h2>Wawasan Model (PSO)</h2>
+                <div class="chart-container">
+                    <canvas id="pso-chart"></canvas>
+                </div>
+                <div class="model-stats">
+                    <div class="stat-box">
+                        <span class="stat-label">Kecepatan Belajar (α)</span>
+                        <span class="stat-value" id="stat-alpha">--</span>
+                    </div>
+                    <div class="stat-box">
+                        <span class="stat-label">Epoch Pelatihan</span>
+                        <span class="stat-value" id="stat-epochs">--</span>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Scripts -->
+    <script src="features.js"></script>
+    <script src="lvq.js"></script>
+    <script src="pso.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
